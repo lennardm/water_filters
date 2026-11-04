@@ -6,5 +6,8 @@ site_description: >-
   water softener valve head with a Clack WS1TT CI control valve, including
   injector sizing, upflow piston swap, controller programming and commissioning.
 site_author: Lennard Mooij
+theme:
+  name: mkdocs
+  custom_dir: overrides
 nav:
   - Home: index.md
