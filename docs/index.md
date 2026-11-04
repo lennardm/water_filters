@@ -2,6 +2,8 @@
 
 ## A practical guide for Kinetico 4060 M/T, 4060s OD MAC and similar twin-tank systems
 
+> **Updated 4 November 2026:** Added the piston swap needed for countercurrent (upflow) regeneration. The Clack WS1TT normally ships with the downflow piston (V3011), so for upflow it must be replaced with the upflow piston (V3011-01) and the controller set to Up Brine. See [Step 3](#step-3-configure-the-clack-ws1tt).
+
 ---
 
 ## Background & Why This Guide Exists
@@ -27,7 +29,7 @@ Before starting, identify your model. The main variants are:
 | 4060 M/T | Macrolite | Anion/cation mixed resin | Downflow | Countercurrent (upflow) |
 | 4040s OD | Fine mesh cation resin | Activated carbon | Upflow | Countercurrent |
 
-**All these models use countercurrent regeneration** — brine flows opposite to the normal service flow direction. This is more salt-efficient but requires a specific upflow valve body on the Clack side (see below).
+**All these models use countercurrent regeneration** — brine flows opposite to the normal service flow direction. This is more salt-efficient, but on the Clack side it requires **swapping the main piston for the upflow piston** (see below).
 
 ### Key Kinetico specs (4060s OD MAC / 4060 M/T)
 
@@ -62,9 +64,9 @@ Before starting, identify your model. The main variants are:
 | Injector port | UP port | DN port |
 | Injector (8" tank) | A (black) | C (violet) |
 | Controller setting | Up Brine | Dn Brine |
-| Availability | Less common — verify with supplier | Standard — widely available |
+| Availability | Requires piston swap — order V3011-01 separately | Standard — widely available |
 
-**Practical recommendation:** If you can source the upflow valve body, use it. If not, downflow works well and is the pragmatic choice — the salt efficiency difference is ~20–30% more salt per regen, which is acceptable for most home installations.
+**Practical recommendation:** To match the Kinetico countercurrent regeneration, order the upflow piston (V3011-01) together with the valve and swap it in before installation (see Step 3). If you cannot get the piston, downflow works well and is the pragmatic choice — the salt efficiency difference is ~20–30% more salt per regen, which is acceptable for most home installations.
 
 ---
 
@@ -72,7 +74,8 @@ Before starting, identify your model. The main variants are:
 
 ### Clack WS1TT parts to order
 
-- **Clack WS1TT CI control valve** — specify **upflow or downflow** body at time of order (CI controller supports both via Up Brine / Dn Brine setting)
+- **Clack WS1TT CI control valve** — CI controller supports both directions via Up Brine / Dn Brine setting
+- **Upflow piston V3011-01** (for countercurrent regeneration only) — the valve is normally supplied with the downflow piston (V3011), so order the upflow piston separately unless your supplier ships the valve pre-configured for upflow
 - **DLFC (Drain Line Flow Control) disc: 3.0 GPM** — matches Kinetico backwash spec
 - **Injector:**
   - Upflow: **A (black)** for 8" tanks
@@ -138,13 +141,27 @@ For **8" tanks**, the WS1TT manual table recommends:
 4. Install the **3.0 GPM DLFC disc** in the drain line fitting
 5. Install or verify the **0.40 GPM BLFC** in the brine line fitting
 
-### Physical configuration — Upflow (if sourced)
+### Physical configuration — Upflow (countercurrent, matches Kinetico)
 
-1. Verify the **black/amber upflow main piston (V3011-01)** is installed in an **upflow valve body**
+1. **Replace the main piston with the upflow piston (V3011-01)** — see the procedure below. Check the piston colour: the downflow piston (V3011) is solid amber, the upflow piston (V3011-01) is black/amber two-tone.
 2. Install **A (black) injector** in the **UP port**
 3. Install a **plug** in the DN port
 4. Install the **3.0 GPM DLFC disc** in the drain line fitting
 5. Install or verify the **0.40 GPM BLFC** in the brine line fitting
+
+#### Swapping the main piston
+
+Do this on the bench before installation, or with the water supply shut off and the valve depressurised. Follow the drive cap / piston service instructions in the WS1TT service manual (Form No. V3115-TT); in outline:
+
+1. Unplug the power and remove the valve's front cover
+2. Remove the drive assembly (motor and drive bracket) to get at the drive cap assembly
+3. Unscrew the **drive cap assembly** (counter-clockwise) and pull it out together with the piston rod and main piston
+4. **Unsnap the downflow piston (V3011)** from the piston rod and **snap on the upflow piston (V3011-01)**
+5. Inspect the seals and spacers in the valve body bore while it is open, and lightly lubricate O-rings with silicone grease only
+6. Push the drive cap assembly back in, screw it down hand-tight, and refit the drive assembly and cover
+7. Restore power and set the controller to **Up Brine** as described in the manual (see Controller programming below)
+
+> ⚠️ **The piston, the injector port and the controller setting must all match.** Upflow piston + injector in UP port + **Up Brine**, or downflow piston + injector in DN port + **Dn Brine**. Swapping the piston without changing the controller setting (or vice versa) gives hard water bypass during service and incorrect regeneration.
 
 ### Controller programming (CI controller)
 
@@ -199,7 +216,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 | Excessive water to drain | Backwash time too long or DLFC too large | Reduce backwash time or swap DLFC to 2.5 GPM |
 | Bed channelling / resin in outlet | Backwash flow too high | Reduce DLFC to 2.5 GPM and re-test |
 | Brine tank not refilling | BLFC blocked or wrong refill time | Check BLFC disc; verify refill time in controller |
-| Hard water bypass during service | Valve body/piston mismatch | Verify upflow body + upflow piston, or downflow body + downflow piston — never mix |
+| Hard water bypass during service | Piston / controller setting mismatch | Verify upflow piston (V3011-01) + Up Brine, or downflow piston (V3011) + Dn Brine — never mix |
 
 ---
 
@@ -215,15 +232,16 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 ## Summary Checklist
 
 - [ ] Identify your Kinetico model (4060 M/T, 4060s OD MAC, etc.)
-- [ ] Decide: upflow or downflow regen (upflow = more efficient; downflow = easier to source)
+- [ ] Decide: upflow or downflow regen (upflow = more efficient and matches Kinetico; downflow = no piston swap needed)
 - [ ] Benchmark Kinetico brine draw rate (bucket test)
 - [ ] Note venturi throat colour from spare/old Kinetico head
-- [ ] Order Clack WS1TT CI — check manual for field convertibility; if convertible, order upflow piston (V3011-01) separately if needed
+- [ ] Order Clack WS1TT CI
+- [ ] For upflow: order the upflow piston (V3011-01) and swap it for the standard downflow piston (V3011)
 - [ ] Order 3.0 GPM DLFC disc
 - [ ] Order correct injector: A/black (upflow) or C/violet (downflow)
 - [ ] Verify 0.40 GPM BLFC in brine valve assembly
 - [ ] Install injector in correct port; plug the other port
-- [ ] Set controller to Up Brine or Dn Brine to match valve body
+- [ ] Set controller to Up Brine or Dn Brine to match the installed piston
 - [ ] Program brine draw time from bucket test result
 - [ ] Set slow rinse to 45–60 min (anion/mixed resin)
 - [ ] Verify first regeneration cycle and test water quality
