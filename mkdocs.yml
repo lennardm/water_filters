@@ -1,4 +1,10 @@
 # mkdocs.yml
 site_name: Kinetico OD to Clack WS1TT Swap Guide
+site_url: https://lennardm.github.io/water_filters/
+site_description: >-
+  Step-by-step guide to replacing a Kinetico 4060 M/T or 4060s OD MAC twin-tank
+  water softener valve head with a Clack WS1TT CI control valve, including
+  injector sizing, upflow piston swap, controller programming and commissioning.
+site_author: Lennard Mooij
 nav:
   - Home: index.md
