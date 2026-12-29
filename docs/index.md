@@ -190,7 +190,7 @@ Enter master programming mode and configure:
 
 ### Softening capacity of each bottle
 
-The controller needs to know how much hardness one bottle can remove before it has to regenerate. That depends on the volume of **cation** resin and on the salt dose. The mixed resin in our M/T is about 30% anion resin, which does not soften, so of the roughly 20 litres of resin in each bottle, 14 litres are cation resin.
+The controller needs to know how much hardness one bottle can remove before it has to regenerate. That depends on the volume of **cation** resin and on the salt dose. The mixed resin in our M/T is about 30% anion resin, which does not soften, so of the roughly 20 litres of resin in each bottle, 14 litres are cation resin. Going by the Kinetico specs, those 20 litres fill the bottle completely, with no free space for the resin to expand. That surprised us too, as softener tanks usually have some.
 
 | Salt per regen | Softening capacity | Salt per litre of cation resin | Resin capacity | Total |
 |---|---|---|---|---|
