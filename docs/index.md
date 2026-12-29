@@ -4,7 +4,7 @@
 
 > **Updated 4 November 2026:** Added the piston swap needed for countercurrent (upflow) regeneration. The Clack WS1TT normally ships with the downflow piston (V3011), so for upflow it must be replaced with the upflow piston (V3011-01) and the controller set to Up Brine. See [Step 3](#step-3-configure-the-clack-ws1tt).
 >
-> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, and the power supply. Added: [how to work out the softening capacity](#softening-capacity-of-each-bottle).
+> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, the power supply, and how the salt dose, refill time and brine draw time depend on each other. Added: [how to work out the softening capacity](#softening-capacity-of-each-bottle).
 
 ---
 
@@ -31,7 +31,7 @@ Before starting, identify your model. The main variants are:
 | 4060 M/T | Macrolite | Anion/cation mixed resin | Downflow | Countercurrent (upflow) |
 | 4040s OD | Fine mesh cation resin | Activated carbon | Upflow | Countercurrent |
 
-**All these models use countercurrent regeneration** — brine flows opposite to the normal service flow direction. This is more salt-efficient, but on the Clack side it requires **swapping the main piston for the upflow piston** (see below).
+**All these models use countercurrent regeneration** — brine flows opposite to the normal service flow direction. This is more salt-efficient, but matching it on the Clack side requires **swapping the main piston for the upflow piston** (see below).
 
 ### Key Kinetico specs (4060s OD MAC / 4060 M/T)
 
@@ -85,12 +85,13 @@ Before starting, identify your model. The main variants are:
   - Have the next size available as backup
 - **BLFC (Brine Line Flow Control): 0.40 GPM** — may be built into brine valve assembly; confirm on your unit
 - Standard O-ring/seal kit for WS1TT
+- Plug-in power adapter, 230V (EU) version, if not included
 - Bypass valve (if not included)
 
 ### Tools
 - Adjustable wrench / pipe wrenches
 - Bucket (10–20 litres) for brine draw test
-- Saturated brine solution (~360 g salt per litre of water, about 26% salt by weight) for testing
+- Salt for one regeneration (2–3 kg) to make saturated brine for testing (~360 g salt per litre of water, about 26% salt by weight)
 - Stopwatch
 - Measuring jug
 
@@ -100,7 +101,7 @@ Before starting, identify your model. The main variants are:
 
 This is the most important step. Rather than guessing injector size, **measure the actual brine draw rate of your Kinetico valve** so you can match it exactly on the Clack.
 
-1. Fill a bucket with **saturated brine** (~360 g salt per litre of water — keep adding salt until no more dissolves and some stays on the bottom)
+1. Make the **saturated brine for one regeneration** in a bucket: your salt dose at ~360 g of salt per litre of water. That is 2.0 kg in 5.6 litres, or 3.0 kg in 8.3 litres. Stir until all or nearly all of the salt has dissolved
 2. Connect the Kinetico valve's brine inlet to the bucket
 3. Run the system at normal operating pressure with the Kinetico valve in **brine draw cycle**
 4. **Measure:** volume drawn per minute (litres/min)
@@ -127,7 +128,7 @@ For **8" tanks**, the WS1TT manual table recommends:
 | Upflow regen | A | Black | UP port (plug DN) |
 | Downflow regen | C | Violet | DN port (plug UP) |
 
-**For anion/cation mixed resin (M/T model):** slower brine draw is preferable for better ion exchange contact time. Do not upsize the injector even if draw seems slow — use the BLFC to fine-tune if needed.
+**For anion/cation mixed resin (M/T model):** slower brine draw is preferable for better ion exchange contact time. Do not upsize the injector even if draw seems slow — lengthen the brine draw time instead. (The BLFC does not help here: it only controls the refill of the brine tank.)
 
 **Cold water note (5–10°C):** Cold water is more viscous, slightly reducing draw rate vs rated values. In upflow mode, it also increases hydraulic pressure on the resin bed — do not oversize the injector. In downflow mode this is less of a concern.
 
@@ -175,22 +176,29 @@ Enter master programming mode and configure:
 | Backwash time | ~10 min | ~10 min |
 | Brine draw time | From bucket test | From bucket test |
 | Slow rinse time | 45–60 min (anion resin needs longer) | 45–60 min |
-| Refill time | Target brine volume ÷ 0.40 GPM | Target brine volume ÷ 0.40 GPM |
+| Refill time | Brine water ÷ 1.5 L/min (0.40 GPM) | Brine water ÷ 1.5 L/min (0.40 GPM) |
 | Salt dose | ~5–5.5 lbs / 2.3–2.5 kg | ~4.4 lbs / 2.0 kg |
-| Softening capacity | See below | See below |
+| Softening capacity (M/T) | ~40 m³·°dH at this dose | ~40 m³·°dH at this dose |
 
-> **Brine draw time:** Use your bucket test result — total minutes until brine is exhausted. Program this directly into the brine draw stage duration.
+> **Salt dose:** the doses in the table follow Kinetico's own 2.0 kg, plus 15–25% for downflow. You can use more salt to get a higher capacity, as we do (see below), but the refill time, brine draw time and capacity must then all be set for that dose.
+
+> **Refill time:** this sets the salt dose. Brine water in litres = salt dose in kg ÷ 0.36. For 2.0 kg that is 5.6 litres, or about 3.7 minutes. For 3.0 kg it is 8.3 litres, or about 5.5 minutes.
+
+> **Brine draw time:** Use your bucket test result — total minutes until the brine is exhausted. This only holds if the bucket held the brine for the dose you program. Otherwise, divide the litres of brine for your dose by the measured draw rate.
 
 > **Slow rinse:** For anion/cation mixed resin, slow rinse after brine draw is critical. Set generously (45–60 min) to ensure full displacement of spent brine regardless of upflow or downflow configuration.
 
 ### Softening capacity of each bottle
 
-The controller needs to know how much hardness one bottle can remove before it has to regenerate. That depends on the volume of **cation** resin and on the salt dose. The mixed resin in our M/T is about 30% anion resin, which does not soften, so each bottle has 14 litres of cation resin.
+The controller needs to know how much hardness one bottle can remove before it has to regenerate. That depends on the volume of **cation** resin and on the salt dose. The mixed resin in our M/T is about 30% anion resin, which does not soften, so of the roughly 20 litres of resin in each bottle, 14 litres are cation resin.
 
 | Salt per regen | Softening capacity | Salt per litre of cation resin | Resin capacity | Total |
 |---|---|---|---|---|
 | 1.2 kg | **33 m³·°dH** | 86 g/L | 0.85 eq/L | 11.9 eq |
+| 2.0 kg | **41 m³·°dH** | 143 g/L | 1.05 eq/L | 14.7 eq |
 | 3.0 kg | **51 m³·°dH** | 214 g/L | 1.30 eq/L | 18.2 eq |
+
+The 2.0 kg row is worked out from the other two. For downflow, use the same row for 2.3–2.5 kg: the extra salt makes up for the lower efficiency, so do not count it as extra capacity.
 
 For another resin volume or salt dose:
 
@@ -199,9 +207,9 @@ For another resin volume or salt dose:
 3. Divide by 0.357. This gives the softening capacity in m³·°dH.
 4. Divide that by your water hardness in °dH. This gives the m³ of water between regenerations.
 
-**Our setting:** we use 3 kg of salt, so the capacity is set to about 50. With water of 19 °dH, that is about 2.6 m³ per run. We also have the valve regenerate at least every 4 days, and that limit comes first unless we use more than about 650 litres a day.
+**Our setting:** we use 3 kg of salt instead of the 2.0 kg above, so the capacity is set to about 50. With water of 19 °dH, that is about 2.6 m³ per run. We also have the valve regenerate at least every 4 days, and that limit comes first unless we use more than about 650 litres a day.
 
-> ⚠️ **Two easy mistakes make the capacity look about 2.5 times too large. We made both at first.** 1 °dH is 0.357 meq/L; the figure 0.178 that you will also find is in mmol/L, and calcium and magnesium carry two charges. And do not add anything extra for upflow: Kinetico's own figure (14,883 grains at 101 g of salt per litre of resin, or 0.97 eq/L) already includes that benefit. If the capacity is set too high, hard water gets through before the valve regenerates.
+> ⚠️ **Two easy mistakes make the capacity look about 2.5 times too large. We made both at first.** 1 °dH is 0.357 meq/L; the figure 0.178 that you will also find is in mmol/L, and calcium and magnesium carry two charges. And do not add anything extra for upflow: Kinetico's own figure (14,883 grains from 2.0 kg of salt on about 20 litres of standard cation resin, or 0.97 eq/L) already includes that benefit. A 4060s OD MAC, with all 20 litres cation resin, therefore gets about 54 m³·°dH from 2.0 kg, not 41. If the capacity is set too high, hard water gets through before the valve regenerates.
 
 ---
 
@@ -257,18 +265,21 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 
 - [ ] Identify your Kinetico model (4060 M/T, 4060s OD MAC, etc.)
 - [ ] Decide: upflow or downflow regen (upflow = more efficient and matches Kinetico; downflow = no piston swap needed)
-- [ ] Benchmark Kinetico brine draw rate (bucket test)
+- [ ] Choose the salt dose (2.0 kg upflow, 2.3–2.5 kg downflow, or more for a higher capacity)
+- [ ] Benchmark Kinetico brine draw rate with the brine for that dose (bucket test)
 - [ ] Note venturi throat colour from spare/old Kinetico head
 - [ ] Order Clack WS1TT CI
 - [ ] For upflow: order the upflow piston (V3011-01) and swap it for the standard downflow piston (V3011)
+- [ ] Check that there is a 230V outlet nearby, and that the power adapter is included
 - [ ] Order 3.0 GPM DLFC disc
 - [ ] Order correct injector: A/black (upflow) or C/violet (downflow)
 - [ ] Verify 0.40 GPM BLFC in brine valve assembly
 - [ ] Install injector in correct port; plug the other port
 - [ ] Set controller to Up Brine or Dn Brine to match the installed piston
-- [ ] Program brine draw time from bucket test result
+- [ ] Set the refill time to match the salt dose
+- [ ] Program brine draw time from bucket test result, for the same dose
 - [ ] Set slow rinse to 45–60 min (anion/mixed resin)
-- [ ] Work out the softening capacity of each bottle and set it in the controller
+- [ ] Work out the softening capacity of each bottle for that dose and set it in the controller
 - [ ] Verify first regeneration cycle and test water quality
 
 ---
