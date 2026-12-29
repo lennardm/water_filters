@@ -4,7 +4,7 @@
 
 > **Updated 4 November 2026:** Added the piston swap needed for countercurrent (upflow) regeneration. The Clack WS1TT normally ships with the downflow piston (V3011), so for upflow it must be replaced with the upflow piston (V3011-01) and the controller set to Up Brine. See [Step 3](#step-3-configure-the-clack-ws1tt).
 >
-> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, the power supply, and how the salt dose, refill time and brine draw time depend on each other. Added: [how to work out the softening capacity](#softening-capacity-of-each-bottle).
+> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, the power supply, and how the brine draw time depends on the salt dose. Added: [how to work out the softening capacity](#softening-capacity-of-each-bottle).
 
 ---
 
@@ -176,13 +176,13 @@ Enter master programming mode and configure:
 | Backwash time | ~10 min | ~10 min |
 | Brine draw time | From bucket test | From bucket test |
 | Slow rinse time | 45–60 min (anion resin needs longer) | 45–60 min |
-| Refill time | Brine water ÷ 1.5 L/min (0.40 GPM) | Brine water ÷ 1.5 L/min (0.40 GPM) |
+| Refill time | Calculated by the valve from the salt dose | Calculated by the valve from the salt dose |
 | Salt dose | ~5–5.5 lbs / 2.3–2.5 kg | ~4.4 lbs / 2.0 kg |
 | Softening capacity (M/T) | ~40 m³·°dH at this dose | ~40 m³·°dH at this dose |
 
-> **Salt dose:** the doses in the table follow Kinetico's own 2.0 kg, plus 15–25% for downflow. You can use more salt to get a higher capacity, as we do (see below), but the refill time, brine draw time and capacity must then all be set for that dose.
+> **Salt dose:** the doses in the table follow Kinetico's own 2.0 kg, plus 15–25% for downflow. You can use more salt to get a higher capacity, as we do (see below), but the brine draw time and capacity must then be set for that dose too.
 
-> **Refill time:** this sets the salt dose. Brine water in litres = salt dose in kg ÷ 0.36. For 2.0 kg that is 5.6 litres, or about 3.7 minutes. For 3.0 kg it is 8.3 litres, or about 5.5 minutes.
+> **Refill time:** the valve works this out from the salt dose you enter. To check it: litres of water = salt dose in kg ÷ 0.36, and at 0.40 GPM (1.5 L/min) that takes about 3.7 minutes for 2.0 kg and 5.5 minutes for 3.0 kg.
 
 > **Brine draw time:** Use your bucket test result — total minutes until the brine is exhausted. This only holds if the bucket held the brine for the dose you program. Otherwise, divide the litres of brine for your dose by the measured draw rate.
 
@@ -247,7 +247,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 | Resin not regenerating fully | Brine draw time too short | Increase brine draw time in controller |
 | Excessive water to drain | Backwash time too long or DLFC too large | Reduce backwash time or swap DLFC to 2.5 GPM |
 | Bed channelling / resin in outlet | Backwash flow too high | Reduce DLFC to 2.5 GPM and re-test |
-| Brine tank not refilling | BLFC blocked or wrong refill time | Check BLFC disc; verify refill time in controller |
+| Brine tank not refilling | BLFC blocked or wrong salt dose setting | Check BLFC disc; verify salt dose in controller |
 | Hard water bypass during service | Piston / controller setting mismatch | Verify upflow piston (V3011-01) + Up Brine, or downflow piston (V3011) + Dn Brine — never mix |
 
 ---
@@ -276,7 +276,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 - [ ] Verify 0.40 GPM BLFC in brine valve assembly
 - [ ] Install injector in correct port; plug the other port
 - [ ] Set controller to Up Brine or Dn Brine to match the installed piston
-- [ ] Set the refill time to match the salt dose
+- [ ] Set the salt dose in the controller; the valve calculates the refill time
 - [ ] Program brine draw time from bucket test result, for the same dose
 - [ ] Set slow rinse to 45–60 min (anion/mixed resin)
 - [ ] Work out the softening capacity of each bottle for that dose and set it in the controller
