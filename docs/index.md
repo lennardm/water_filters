@@ -187,10 +187,10 @@ Enter master programming mode and configure:
 
 The controller needs to know how much hardness one bottle can remove before it has to regenerate. That depends on the volume of **cation** resin and on the salt dose. The mixed resin in our M/T is about 30% anion resin, which does not soften, so each bottle has 14 litres of cation resin.
 
-| Salt per regen | Salt per litre of cation resin | Resin capacity | Total | Softening capacity |
+| Salt per regen | Softening capacity | Salt per litre of cation resin | Resin capacity | Total |
 |---|---|---|---|---|
-| 1.2 kg | 86 g/L | 0.85 eq/L | 11.9 eq | **33 m³·°dH** |
-| 3.0 kg | 214 g/L | 1.30 eq/L | 18.2 eq | **51 m³·°dH** |
+| 1.2 kg | **33 m³·°dH** | 86 g/L | 0.85 eq/L | 11.9 eq |
+| 3.0 kg | **51 m³·°dH** | 214 g/L | 1.30 eq/L | 18.2 eq |
 
 For another resin volume or salt dose:
 
