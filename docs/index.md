@@ -227,7 +227,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 - Groundwater with pump + pressure vessel (hydropress): pressure cycles between cut-in and cut-out. The Clack venturi draw rate plateaus above ~2.75 bar so this does not affect brine draw consistency.
 - Cold groundwater (5–10°C) slightly reduces brine draw rate vs. rated values. In upflow mode, do not oversize the injector as cold dense water increases hydraulic pressure on the resin bed.
 - Kinetico spare parts are difficult to source in Sweden. Clack parts (injectors, DLFC discs, O-ring kits, pistons) are available from multiple European water treatment suppliers for a few euros each.
-- The Clack WS1TT needs **electricity**; unlike Kinetico, it is not water-powered. It runs on low voltage from a plug-in power adapter, so never connect the valve itself to 230V. Order the 230V (EU) version of the adapter that suits your control board, and make sure there is a power outlet nearby.
+- The Clack WS1TT needs a **230V outlet** nearby for its plug-in power adapter. Unlike Kinetico, it is not water-powered. The adapter supplies the valve with low voltage, so never connect the valve itself to 230V. Order the 230V (EU) version of the adapter that suits your control board.
 
 ---
 
