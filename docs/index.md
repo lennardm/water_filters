@@ -3,6 +3,8 @@
 ## A practical guide for Kinetico 4060 M/T, 4060s OD MAC and similar twin-tank systems
 
 > **Updated 4 November 2026:** Added the piston swap needed for countercurrent (upflow) regeneration. The Clack WS1TT normally ships with the downflow piston (V3011), so for upflow it must be replaced with the upflow piston (V3011-01) and the controller set to Up Brine. See [Step 3](#step-3-configure-the-clack-ws1tt).
+>
+> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, and the power supply.
 
 ---
 
@@ -66,7 +68,7 @@ Before starting, identify your model. The main variants are:
 | Controller setting | Up Brine | Dn Brine |
 | Availability | Requires piston swap — order V3011-01 separately | Standard — widely available |
 
-**Practical recommendation:** To match the Kinetico countercurrent regeneration, order the upflow piston (V3011-01) together with the valve and swap it in before installation (see Step 3). If you cannot get the piston, downflow works well and is the pragmatic choice — the salt efficiency difference is ~20–30% more salt per regen, which is acceptable for most home installations.
+**Practical recommendation:** To match the Kinetico countercurrent regeneration, order the upflow piston (V3011-01) together with the valve and swap it in before installation (see Step 3). If you cannot get the piston, downflow works well and is the pragmatic choice — the salt efficiency difference is ~15–25% more salt per regen, which is acceptable for most home installations.
 
 ---
 
@@ -88,7 +90,7 @@ Before starting, identify your model. The main variants are:
 ### Tools
 - Adjustable wrench / pipe wrenches
 - Bucket (10–20 litres) for brine draw test
-- Saturated brine solution (~265 g/L NaCl) for testing
+- Saturated brine solution (~360 g salt per litre of water, about 26% salt by weight) for testing
 - Stopwatch
 - Measuring jug
 
@@ -98,7 +100,7 @@ Before starting, identify your model. The main variants are:
 
 This is the most important step. Rather than guessing injector size, **measure the actual brine draw rate of your Kinetico valve** so you can match it exactly on the Clack.
 
-1. Fill a bucket with **saturated brine** (~265 g/L — dissolve salt in water until no more dissolves)
+1. Fill a bucket with **saturated brine** (~360 g salt per litre of water — keep adding salt until no more dissolves and some stays on the bottom)
 2. Connect the Kinetico valve's brine inlet to the bucket
 3. Run the system at normal operating pressure with the Kinetico valve in **brine draw cycle**
 4. **Measure:** volume drawn per minute (litres/min)
@@ -225,7 +227,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 - Groundwater with pump + pressure vessel (hydropress): pressure cycles between cut-in and cut-out. The Clack venturi draw rate plateaus above ~2.75 bar so this does not affect brine draw consistency.
 - Cold groundwater (5–10°C) slightly reduces brine draw rate vs. rated values. In upflow mode, do not oversize the injector as cold dense water increases hydraulic pressure on the resin bed.
 - Kinetico spare parts are difficult to source in Sweden. Clack parts (injectors, DLFC discs, O-ring kits, pistons) are available from multiple European water treatment suppliers for a few euros each.
-- The Clack WS1TT requires a **230V power supply** for the controller motor. Unlike Kinetico, it is not water-powered. Ensure a nearby power outlet is available.
+- The Clack WS1TT needs **electricity**; unlike Kinetico, it is not water-powered. It runs on low voltage from a plug-in power adapter, so never connect the valve itself to 230V. Order the 230V (EU) version of the adapter that suits your control board, and make sure there is a power outlet nearby.
 
 ---
 
