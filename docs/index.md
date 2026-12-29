@@ -4,7 +4,7 @@
 
 > **Updated 4 November 2026:** Added the piston swap needed for countercurrent (upflow) regeneration. The Clack WS1TT normally ships with the downflow piston (V3011), so for upflow it must be replaced with the upflow piston (V3011-01) and the controller set to Up Brine. See [Step 3](#step-3-configure-the-clack-ws1tt).
 >
-> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, and the power supply.
+> **Corrected 29 December 2026:** Saturated brine takes about 360 g of salt per litre of water, not 265 g/L as this guide said before. If you mixed your test brine to the old figure, repeat the bucket test. Also corrected: the extra salt used by downflow, and the power supply. Added: [how to work out the softening capacity](#softening-capacity-of-each-bottle).
 
 ---
 
@@ -177,10 +177,31 @@ Enter master programming mode and configure:
 | Slow rinse time | 45–60 min (anion resin needs longer) | 45–60 min |
 | Refill time | Target brine volume ÷ 0.40 GPM | Target brine volume ÷ 0.40 GPM |
 | Salt dose | ~5–5.5 lbs / 2.3–2.5 kg | ~4.4 lbs / 2.0 kg |
+| Softening capacity | See below | See below |
 
 > **Brine draw time:** Use your bucket test result — total minutes until brine is exhausted. Program this directly into the brine draw stage duration.
 
 > **Slow rinse:** For anion/cation mixed resin, slow rinse after brine draw is critical. Set generously (45–60 min) to ensure full displacement of spent brine regardless of upflow or downflow configuration.
+
+### Softening capacity of each bottle
+
+The controller needs to know how much hardness one bottle can remove before it has to regenerate. That depends on the volume of **cation** resin and on the salt dose. The mixed resin in our M/T is about 30% anion resin, which does not soften, so each bottle has 14 litres of cation resin.
+
+| Salt per regen | Salt per litre of cation resin | Resin capacity | Total | Softening capacity |
+|---|---|---|---|---|
+| 1.2 kg | 86 g/L | 0.85 eq/L | 11.9 eq | **33 m³·°dH** |
+| 3.0 kg | 214 g/L | 1.30 eq/L | 18.2 eq | **51 m³·°dH** |
+
+For another resin volume or salt dose:
+
+1. Divide the salt dose by the litres of cation resin, and estimate the resin capacity (eq/L) from the table. Doses in between give a capacity in between.
+2. Multiply the resin capacity by the litres of cation resin. This gives the total in eq.
+3. Divide by 0.357. This gives the softening capacity in m³·°dH.
+4. Divide that by your water hardness in °dH. This gives the m³ of water between regenerations.
+
+**Our setting:** we use 3 kg of salt, so the capacity is set to about 50. With water of 19 °dH, that is about 2.6 m³ per run. We also have the valve regenerate at least every 4 days, and that limit comes first unless we use more than about 650 litres a day.
+
+> ⚠️ **Two easy mistakes make the capacity look about 2.5 times too large. We made both at first.** 1 °dH is 0.357 meq/L; the figure 0.178 that you will also find is in mmol/L, and calcium and magnesium carry two charges. And do not add anything extra for upflow: Kinetico's own figure (14,883 grains at 101 g of salt per litre of resin, or 0.97 eq/L) already includes that benefit. If the capacity is set too high, hard water gets through before the valve regenerates.
 
 ---
 
@@ -214,6 +235,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Hard water breakthrough | Insufficient brine contact time | Extend slow rinse time; check injector size |
+| Hard water shortly before a regeneration | Softening capacity set too high | Recalculate the capacity (see Step 3) |
 | Resin not regenerating fully | Brine draw time too short | Increase brine draw time in controller |
 | Excessive water to drain | Backwash time too long or DLFC too large | Reduce backwash time or swap DLFC to 2.5 GPM |
 | Bed channelling / resin in outlet | Backwash flow too high | Reduce DLFC to 2.5 GPM and re-test |
@@ -246,6 +268,7 @@ The WS1TT connects with standard 1" or 1¼" fittings. The Kinetico system used 1
 - [ ] Set controller to Up Brine or Dn Brine to match the installed piston
 - [ ] Program brine draw time from bucket test result
 - [ ] Set slow rinse to 45–60 min (anion/mixed resin)
+- [ ] Work out the softening capacity of each bottle and set it in the controller
 - [ ] Verify first regeneration cycle and test water quality
 
 ---
